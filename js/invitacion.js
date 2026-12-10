@@ -45,7 +45,7 @@
     var v = "";
     try { v = new URLSearchParams(window.location.search).get("pase") || ""; } catch (e) { v = ""; }
     v = v.trim();
-    return /^[1-5]$/.test(v) ? parseInt(v, 10) : 1;
+    return /^[1-6]$/.test(v) ? parseInt(v, 10) : 1;
   }
   var pase = leerPase();
   var personas = pase === 1 ? "1 persona" : pase + " personas";
