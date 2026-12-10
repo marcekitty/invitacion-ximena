@@ -1,0 +1,6 @@
+Coloca aquí la canción en formato MP3 con el nombre:
+
+    cancion.mp3
+
+Si prefieres otro nombre, cambia la ruta en js/config.js -> musica.archivo
+Mientras no exista el archivo, el botón de música mostrará «Canción pendiente».

@@ -1,0 +1,92 @@
+INVITACIÓN DIGITAL · XV AÑOS DE XIMENA NAVARRO
+==============================================
+
+1. CÓMO ABRIRLA
+---------------
+- Extrae el ZIP completo (clic derecho > «Extraer todo»). No la abras desde
+  dentro del ZIP sin extraer.
+- Entra a la carpeta invitacion-ximena y haz doble clic en index.html.
+  Se abre en Chrome sin instalar nada y sin internet.
+- Para ver un pase en tu computadora, agrega ?pase=3 al final de la dirección
+  en la barra de Chrome, por ejemplo:
+      file:///C:/Users/.../invitacion-ximena/index.html?pase=3
+
+
+2. DÓNDE EDITAR CADA COSA
+-------------------------
+Todos los datos están en  js/config.js . Ábrelo con el Bloc de notas o
+VS Code, cambia solo el texto entre comillas y guarda.
+
+  Fecha y hora (cuenta regresiva)
+    evento.fecha        "2026-12-20"
+    evento.hora         ""  -> vacío = cuenta hasta las 00:00 de ese día.
+                        Escribe la hora en formato 24 h, ej. "18:30".
+    evento.zonaHoraria  "-07:00" = hora de Sinaloa. No hace falta cambiarla.
+
+  Ceremonia religiosa y Recepción
+    lugar, hora, direccion  -> si los dejas vacíos se muestra «Por confirmar».
+    mapa                    -> pega el enlace de Google Maps.
+                               En Google Maps: busca el lugar > Compartir >
+                               Copiar vínculo. Debe empezar con https://
+    El botón «Ver ubicación» se activa solo cuando hay un enlace.
+
+  Vestimenta
+    vestimenta.pinterest -> enlace del botón «Inspiración en Pinterest».
+                            Trae una búsqueda de ejemplo; cámbiala por tu
+                            tablero si quieres.
+
+  WhatsApp
+    whatsapp.numero  -> solo dígitos con lada de país.
+                        México: 52 + 10 dígitos, ej. "526671234567".
+                        Mientras esté vacío, el botón queda deshabilitado.
+    whatsapp.mensaje -> texto que se envía. {pase} se cambia por
+                        «3 personas» y {cantidad} por «3».
+                        El mensaje deja espacio para el nombre del invitado
+                        y cuántos asistirán.
+
+  Música
+    Copia tu canción a  assets/musica/cancion.mp3
+    (o cambia musica.archivo en config.js si usa otro nombre).
+    El botón grande de la bienvenida la reproduce y la pausa.
+    Los navegadores no permiten que suene sola: el invitado debe tocar el botón.
+
+  Textos fijos (nombres, «20 de diciembre», bienvenida, despedida)
+    Están en index.html. Puedes cambiarlos con el Bloc de notas;
+    busca el texto que quieras modificar y reemplázalo.
+    El «20 de diciembre» del marco de rosas es texto HTML editable.
+
+  Colores y diseño
+    css/estilos.css (los colores están al inicio, en :root).
+
+
+3. LOS CINCO ENLACES DE PASES
+-----------------------------
+Es la misma página; cambia solo el final del enlace. Cuando publiques la
+carpeta (Netlify, GitHub Pages, tu hosting, etc.), comparte:
+
+    https://TU-SITIO/index.html?pase=1   ->  «Pase para 1 persona»
+    https://TU-SITIO/index.html?pase=2   ->  «Pase para 2 personas»
+    https://TU-SITIO/index.html?pase=3   ->  «Pase para 3 personas»
+    https://TU-SITIO/index.html?pase=4   ->  «Pase para 4 personas»
+    https://TU-SITIO/index.html?pase=5   ->  «Pase para 5 personas»
+
+Si el enlace no trae ?pase= o trae un valor distinto de 1 a 5, se muestra
+un pase para 1 persona. La página no tiene selector para cambiar el pase.
+
+Nota: un archivo abierto con doble clic solo existe en tu computadora.
+Para enviarlo por WhatsApp a los invitados hay que subir la carpeta completa
+a un hosting y usar esa dirección. El sitio usa rutas relativas, así que
+funciona igual al subirlo.
+
+
+4. CONTENIDO DE LA CARPETA
+--------------------------
+  index.html                 estructura y textos
+  css/estilos.css            diseño
+  js/config.js               datos editables
+  js/invitacion.js           lógica (pases, WhatsApp, cuenta regresiva, música)
+  assets/fotos/              portada y foto de los XV (WebP)
+  assets/decoraciones/       adornos WebP con transparencia y estrellas animadas
+  assets/musica/             aquí va cancion.mp3
+  assets/fuentes/            tipografías Pinyon Script, Cormorant Garamond y
+                             Cinzel (licencia libre SIL OFL, incluida)

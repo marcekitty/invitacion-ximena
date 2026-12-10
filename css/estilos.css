@@ -1,0 +1,508 @@
+/* =========================================================
+   Invitación XV años · Ximena Navarro
+   Estética: cuento nocturno · azul #00105B como color base
+   ========================================================= */
+
+/* ---------- Fuentes locales ---------- */
+@font-face {
+  font-family: "Pinyon Script";
+  src: url("../assets/fuentes/pinyon-script-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fuentes/cormorant-garamond-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fuentes/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fuentes/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fuentes/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fuentes/cinzel-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+/* ---------- Paleta y medidas ---------- */
+:root {
+  --azul: #00105B;
+  --azul-medio: #6061B6;
+  --lila: #C9B5E0;
+  --crema: #FCF9EC;
+  --azul-hondo: #000A3D;
+
+  --script: "Pinyon Script", "Great Vibes", cursive;
+  --serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --mayus: "Cinzel", "Trajan Pro", Georgia, serif;
+
+  --ancho: 34rem;            /* ancho de la columna vertical */
+  --lado: clamp(1.25rem, 6vw, 2.25rem);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  margin: 0;
+  background: var(--azul);
+  color: var(--crema);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+/* Cielo de fondo: polvo de estrellas muy sutil */
+.cielo {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(252,249,236,.55), transparent 60%),
+    radial-gradient(1px 1px at 78% 9%, rgba(252,249,236,.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 33% 72%, rgba(201,181,224,.5), transparent 60%),
+    radial-gradient(1px 1px at 88% 58%, rgba(252,249,236,.4), transparent 60%),
+    radial-gradient(1px 1px at 55% 35%, rgba(252,249,236,.35), transparent 60%),
+    radial-gradient(1.5px 1.5px at 6% 88%, rgba(252,249,236,.45), transparent 60%),
+    radial-gradient(1px 1px at 66% 92%, rgba(201,181,224,.45), transparent 60%),
+    radial-gradient(ellipse at 50% -10%, rgba(96,97,182,.35), transparent 60%),
+    var(--azul);
+  background-size: 340px 520px, 290px 410px, 380px 460px, 310px 380px, 260px 300px, 420px 520px, 360px 440px, 100% 100%, 100% 100%;
+}
+
+/* Columna vertical centrada */
+.invitacion {
+  position: relative;
+  width: 100%;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  background: var(--azul);
+  overflow: hidden;
+}
+@media (min-width: 40rem) {
+  .invitacion {
+    box-shadow: 0 0 0 1px rgba(201,181,224,.14), 0 0 80px rgba(0,0,0,.45);
+  }
+  body { padding: 0; }
+}
+
+/* ---------- Tipografía común ---------- */
+.etiqueta {
+  font-family: var(--mayus);
+  font-size: .72rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--lila);
+  text-align: center;
+}
+.etiqueta--oscura { color: var(--azul-medio); }
+
+.titulo-script {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 12vw, 3.4rem);
+  line-height: 1.15;
+  color: var(--crema);
+  text-align: center;
+}
+.titulo-script--oscuro { color: var(--azul); }
+
+.texto { max-width: 26rem; margin: 0 auto; text-align: center; color: rgba(252,249,236,.9); }
+.texto p + p { margin-top: .9em; }
+.texto--corto { max-width: 22rem; }
+
+.seccion {
+  position: relative;
+  padding: clamp(4rem, 16vw, 5.5rem) var(--lado);
+}
+
+/* Separador: línea fina entre secciones del mismo fondo */
+.fecha::before, .ceremonia::before, .cierre::before {
+  content: "";
+  position: absolute; top: 0; left: 50%;
+  width: 7.5rem; height: 1px; transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(201,181,224,.55), transparent);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 3rem;
+  padding: .8rem 1.8rem;
+  border-radius: 999px;
+  font-family: var(--mayus);
+  font-size: .78rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+}
+.boton svg { width: 1.2em; height: 1.2em; flex: none; }
+.boton--crema { background: var(--crema); color: var(--azul); }
+.boton--azul  { background: var(--azul); color: var(--crema); }
+.boton:not([aria-disabled="true"]):hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,8,50,.35); }
+.boton:focus-visible { outline: 2px solid var(--lila); outline-offset: 3px; }
+.boton[aria-disabled="true"] {
+  cursor: not-allowed;
+  background: transparent;
+  border: 1px dashed currentColor;
+  opacity: .55;
+}
+.boton--crema[aria-disabled="true"] { color: var(--crema); }
+.boton--azul[aria-disabled="true"]  { color: var(--azul); }
+
+/* =========================================================
+   1. PORTADA
+   ========================================================= */
+.portada { position: relative; background: var(--azul); }
+.portada__foto { width: 100%; height: auto; }
+.portada::after {
+  /* degradado para fundir la foto con la noche y leer el texto sobre el vestido */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52%;
+  background: linear-gradient(180deg, rgba(0,16,91,0) 0%, rgba(0,16,91,.55) 38%, rgba(0,16,91,.92) 78%, var(--azul) 100%);
+  pointer-events: none;
+}
+.portada__texto {
+  position: absolute; left: 0; right: 0; bottom: 3.4rem; z-index: 1;
+  text-align: center; padding: 0 var(--lado);
+}
+.portada__pre {
+  font-family: var(--mayus); font-size: .8rem; letter-spacing: .45em; text-transform: uppercase;
+  color: var(--lila); padding-left: .45em;
+}
+.portada__nombre {
+  font-family: var(--script); font-weight: 400;
+  font-size: clamp(3.3rem, 16vw, 4.6rem); line-height: 1.05;
+  margin: .2rem 0 .35rem;
+  text-shadow: 0 2px 18px rgba(0,8,50,.7);
+}
+.portada__fecha { font-style: italic; font-size: 1.35rem; letter-spacing: .04em; color: var(--crema); }
+.portada__bajar {
+  position: absolute; left: 50%; bottom: .4rem; z-index: 1; transform: translateX(-50%);
+  width: 2.75rem; height: 2.75rem; display: grid; place-items: center;
+  color: var(--lila); border-radius: 50%;
+}
+.portada__bajar svg { width: 1.6rem; height: 1.6rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .portada__bajar svg { animation: flotar 2.4s ease-in-out infinite; }
+}
+@keyframes flotar { 50% { transform: translateY(5px); } }
+
+/* =========================================================
+   2. BIENVENIDA · escenario con cortinas y música
+   ========================================================= */
+.bienvenida { padding-top: 0; }
+.escenario {
+  position: relative;
+  margin: 0 calc(var(--lado) * -1);
+  height: calc(min(34vw, 11.5rem) * 1.96 + .75rem);
+  display: grid; place-items: center;
+}
+.cortina {
+  position: absolute; top: 0; width: 34%; max-width: 11.5rem; height: auto;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.35));
+}
+.cortina--izq { left: 0; }
+.cortina--der { right: 0; transform: scaleX(-1); }
+.musica { position: relative; z-index: 1; text-align: center; padding-top: 1.5rem; }
+.musica__boton {
+  width: 6.25rem; height: 6.25rem; border-radius: 50%;
+  display: grid; place-items: center;
+  margin-inline: auto;
+  color: var(--crema);
+  background: radial-gradient(circle at 35% 30%, var(--azul-medio), var(--azul) 72%);
+  border: 1px solid rgba(201,181,224,.7);
+  box-shadow: 0 0 0 .55rem rgba(201,181,224,.12), 0 0 0 1.1rem rgba(201,181,224,.06), 0 12px 30px rgba(0,0,0,.45);
+  cursor: pointer;
+  transition: transform .25s ease;
+}
+.musica__boton:hover { transform: scale(1.04); }
+.musica__boton:focus-visible { outline: 2px solid var(--lila); outline-offset: 6px; }
+.musica__boton .icono { width: 2.4rem; height: 2.4rem; grid-area: 1 / 1; }
+.musica__boton .icono--play { margin-left: .25rem; }
+.musica__boton .icono--pausa { display: none; }
+.musica__boton[aria-pressed="true"] .icono--play { display: none; }
+.musica__boton[aria-pressed="true"] .icono--pausa { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .musica__boton[aria-pressed="true"] { animation: latido 2.6s ease-in-out infinite; }
+}
+@keyframes latido {
+  50% { box-shadow: 0 0 0 .8rem rgba(201,181,224,.18), 0 0 0 1.6rem rgba(201,181,224,.07), 0 12px 30px rgba(0,0,0,.45); }
+}
+.musica__texto {
+  margin-top: 1.4rem;
+  font-family: var(--mayus); font-size: .66rem; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--lila); max-width: 8.5rem; margin-left: auto; margin-right: auto; line-height: 1.7;
+}
+.bienvenida .titulo-script { margin: 1.5rem 0 1rem; }
+
+.foto-xv { position: relative; margin: 3rem auto 0; max-width: 30rem; }
+.foto-xv img:first-child {
+  width: 100%;
+  border-radius: 2px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.45);
+  outline: 1px solid rgba(201,181,224,.55);
+  outline-offset: 8px;
+}
+.foto-xv__nube {
+  position: absolute; left: -18%; bottom: -16%;
+  width: 62%; pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.25));
+}
+
+/* =========================================================
+   3. FAMILIA · encaje sobre cielo estrellado
+   ========================================================= */
+.familia {
+  background:
+    linear-gradient(180deg, var(--azul) 0%, rgba(0,16,91,.35) 18%, rgba(0,16,91,.35) 82%, var(--azul) 100%),
+    url("../assets/decoraciones/estrellaslace.webp") left top / 165% auto repeat-y;
+  padding-top: 6rem; padding-bottom: 6rem;
+  margin-top: 2rem;
+}
+.familia .etiqueta { margin-bottom: 1.4rem; text-shadow: 0 1px 8px rgba(0,8,50,.9); }
+.marco-encaje {
+  position: relative;
+  max-width: 24rem; margin: 0 auto;
+  aspect-ratio: 547 / 837;
+  background: url("../assets/decoraciones/card.webp") center / 100% 100% no-repeat;
+  padding: 19% 14% 27%;
+  display: flex; flex-direction: column; justify-content: center; gap: .9rem;
+  text-align: center;
+  color: var(--azul);
+  filter: drop-shadow(0 14px 26px rgba(0,0,0,.45));
+}
+.marco-encaje .titulo-script { font-size: clamp(2rem, 9.5vw, 2.5rem); }
+.grupo__titulo { display: flex; align-items: center; justify-content: center; gap: .2rem; }
+.estrellas { width: 2.4rem; height: auto; flex: none; margin-top: -.6rem; }
+.estrellas--espejo { transform: scaleX(-1); }
+.nombres { font-size: clamp(1.02rem, 4.4vw, 1.15rem); font-weight: 600; line-height: 1.35; color: var(--azul); }
+.nombres li + li { margin-top: .3rem; }
+.adorno-estrella {
+  display: block; width: 100%; height: .9rem; flex: none;
+  background:
+    linear-gradient(90deg, transparent, var(--azul-medio) 35%, transparent 47%, transparent 53%, var(--azul-medio) 65%, transparent) center / 70% 1px no-repeat;
+  position: relative;
+}
+.adorno-estrella::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: .8rem; height: .8rem;
+  transform: translate(-50%, -50%);
+  background: var(--azul-medio);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* =========================================================
+   4. FECHA · marco de rosas + cuenta regresiva
+   ========================================================= */
+.fecha { padding-top: 5rem; }
+.fecha .etiqueta { margin-bottom: 1.5rem; position: relative; z-index: 1; }
+.fecha__nube { position: absolute; width: 58%; max-width: 19rem; pointer-events: none; opacity: .95; }
+.fecha__nube--a { top: 6.5rem; right: -24%; transform: scaleX(-1); }
+.fecha__nube--b { bottom: -1.5rem; left: -22%; width: 52%; }
+.fecha { padding-bottom: 7rem; }
+
+.marco-fecha {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 22rem; margin: 0 auto;
+  aspect-ratio: 730 / 1098;
+  background: url("../assets/decoraciones/fecha.webp") center / 100% 100% no-repeat;
+  container-type: inline-size;
+  filter: drop-shadow(0 16px 30px rgba(0,0,0,.45));
+}
+.marco-fecha__texto {
+  position: absolute; left: 17%; right: 15%; top: 14%; bottom: 14%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: var(--azul);
+}
+.marco-fecha__dia { font-family: var(--mayus); font-size: 5.6cqw; letter-spacing: .3em; padding-left: .3em; color: var(--azul-medio); }
+.marco-fecha__num { font-family: var(--serif); font-weight: 500; font-size: 40cqw; line-height: .95; margin-top: 2cqw; }
+.marco-fecha__mes { font-family: var(--script); font-size: 12.5cqw; line-height: 1; margin-top: -1cqw; }
+.marco-fecha__anio { font-family: var(--mayus); font-size: 5.6cqw; letter-spacing: .4em; padding-left: .4em; margin-top: 5cqw; color: var(--azul-medio); }
+
+.cuenta {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  max-width: 22rem; margin: 2.6rem auto 0;
+}
+.cuenta__unidad { text-align: center; position: relative; }
+.cuenta__unidad + .cuenta__unidad::before {
+  content: ""; position: absolute; left: 0; top: 18%; height: 52%; width: 1px;
+  background: rgba(201,181,224,.4);
+}
+.cuenta__num {
+  display: block;
+  font-weight: 500; font-size: clamp(2.2rem, 11vw, 2.9rem); line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.cuenta__label {
+  display: block; margin-top: .55rem;
+  font-family: var(--mayus); font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: var(--lila);
+}
+.cuenta__nota { position: relative; z-index: 1; margin-top: 1.2rem; text-align: center; font-style: italic; color: rgba(252,249,236,.75); }
+
+/* =========================================================
+   5a. CEREMONIA · marco con moño
+   ========================================================= */
+.ceremonia { padding-top: 4.5rem; }
+.marco-arco {
+  max-width: 24rem; margin: 0 auto;
+  aspect-ratio: 479 / 658;
+  background: url("../assets/decoraciones/arco.webp") center / 100% 100% no-repeat;
+  padding: 25% 15% 17%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem;
+  text-align: center; color: var(--azul);
+  filter: drop-shadow(0 16px 30px rgba(0,0,0,.4));
+}
+.marco-arco .titulo-script { font-size: clamp(2.1rem, 9.5vw, 2.6rem); line-height: 1.05; }
+.marco-arco .boton { margin-top: .4rem; padding: .7rem 1.4rem; font-size: .7rem; }
+
+.datos { display: grid; gap: .55rem; width: 100%; }
+.datos dt {
+  font-family: var(--mayus); font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--lila);
+}
+.datos dd { font-size: 1.12rem; line-height: 1.3; }
+.datos--oscuros dt { color: var(--azul-medio); }
+.datos--oscuros dd { color: var(--azul); font-weight: 500; }
+.datos dd.pendiente { font-style: italic; opacity: .8; }
+
+/* =========================================================
+   5b. RECEPCIÓN · cielo con luna
+   ========================================================= */
+.recepcion { padding: 0 0 5rem; }
+.recepcion__noche {
+  width: 86%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, #000 22%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, #000 22%);
+  mask-composite: intersect;
+}
+.recepcion__contenido {
+  margin-top: -2.5rem; position: relative;
+  padding: 0 var(--lado);
+  display: flex; flex-direction: column; align-items: center; gap: .9rem;
+  text-align: center;
+}
+.recepcion .titulo-script { margin-bottom: .4rem; }
+.recepcion .datos { max-width: 20rem; gap: 0; }
+.recepcion .datos > div { padding: .8rem 0; border-top: 1px solid rgba(201,181,224,.22); }
+.recepcion .datos > div:last-child { border-bottom: 1px solid rgba(201,181,224,.22); }
+.recepcion .boton { margin-top: 1rem; }
+
+/* =========================================================
+   6. VESTIMENTA · banda crema con orilla de encaje
+   ========================================================= */
+.vestimenta {
+  --onda: 22px;
+  background:
+    radial-gradient(circle, var(--azul) 2px, transparent 2.6px) 0 12px / var(--onda) var(--onda) repeat-x,
+    radial-gradient(circle, var(--azul) 2px, transparent 2.6px) 0 calc(100% - 12px) / var(--onda) var(--onda) repeat-x,
+    var(--crema);
+  color: var(--azul);
+  text-align: center;
+  margin: 2.5rem 0;
+  padding-top: 3rem; padding-bottom: 4.5rem;
+}
+.vestimenta::before, .vestimenta::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 12px; display: block;
+}
+.vestimenta::before {
+  top: -11px;
+  background: radial-gradient(circle at 50% 100%, var(--crema) 9px, transparent 9.6px) 0 0 / var(--onda) 12px repeat-x;
+}
+.vestimenta::after {
+  bottom: -11px;
+  background: radial-gradient(circle at 50% 0, var(--crema) 9px, transparent 9.6px) 0 0 / var(--onda) 12px repeat-x;
+}
+.vestimenta__adorno { width: 108%; max-width: none; margin: 0 -4% 1rem; }
+.vestimenta__tipo {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(3rem, 15vw, 4rem); line-height: 1; letter-spacing: .06em;
+  margin: .6rem 0 1rem;
+}
+.vestimenta__nota {
+  font-style: italic; font-size: 1.25rem; line-height: 1.4;
+  max-width: 19rem; margin: 0 auto 1.8rem;
+}
+
+/* =========================================================
+   7. CONFIRMACIÓN · sobre, llave y pase
+   ========================================================= */
+.confirmacion { text-align: center; }
+.sobre { position: relative; width: 82%; max-width: 20rem; margin: 2rem auto 2.2rem; }
+.sobre__img { width: 100%; filter: drop-shadow(0 16px 26px rgba(0,0,0,.45)); }
+.sobre__llave {
+  position: absolute; width: 26%; right: -9%; top: -26%;
+  transform: rotate(28deg);
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.45));
+}
+.pase {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(2.3rem, 11vw, 3rem); line-height: 1.1;
+  color: var(--crema);
+}
+.pase strong { font-family: var(--script); font-weight: 400; font-size: 1.5em; color: var(--lila); padding: 0 .08em; }
+.pase__detalle { margin: .8rem 0 1.4rem; font-style: italic; color: var(--lila); }
+.confirmacion .boton { margin-top: 1.8rem; }
+.aviso {
+  margin-top: .9rem;
+  font-family: var(--mayus); font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(201,181,224,.8);
+}
+.aviso[hidden] { display: none; }
+
+/* =========================================================
+   8. CIERRE
+   ========================================================= */
+.cierre { text-align: center; padding-bottom: 0; }
+.cierre__tiara { width: clamp(6rem, 34%, 9rem); margin: 0 auto 1.2rem; filter: drop-shadow(0 6px 14px rgba(0,0,0,.4)); }
+.cierre__titulo {
+  font-family: var(--script); font-weight: 400;
+  font-size: clamp(3rem, 14vw, 4.2rem); line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.cierre__firma {
+  margin-top: 1.8rem;
+  font-family: var(--script); font-size: 2.6rem; line-height: 1.1; color: var(--lila);
+}
+.cierre__firma span { display: block; font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: rgba(252,249,236,.8); }
+.cierre__libros { width: 62%; max-width: 19rem; margin: 2.2rem auto 0; }
+
+/* =========================================================
+   Aparición suave al bajar
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  .js .revelar { opacity: 0; transform: translateY(28px); transition: opacity 1.1s ease, transform 1.1s ease; }
+  .js .revelar.visible { opacity: 1; transform: none; }
+  .js .portada__texto { animation: aparecer 1.6s ease both .2s; }
+}
+@keyframes aparecer { from { opacity: 0; transform: translateY(16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* =========================================================
+   Computadora: la columna sigue siendo vertical
+   ========================================================= */
+@media (min-width: 40rem) {
+  .portada__texto { bottom: 3.2rem; }
+}
