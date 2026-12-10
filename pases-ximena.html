@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00105B">
+  <meta name="robots" content="noindex">
+  <title>Pases · XV de Ximena Navarro</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --azul: #00105b;
+      --iris: #6061b6;
+      --lila: #c9b5e0;
+      --crema: #fcf9ec;
+      --texto: #e2d7ef;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding: clamp(1rem, 5vw, 3.5rem);
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, #6061b67a, transparent 54%),
+        linear-gradient(155deg, var(--azul), #050b2d);
+      color: var(--crema);
+      font-family: system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100%, 27rem);
+      padding: clamp(1.35rem, 6vw, 2.75rem);
+      border: 1px solid #c9b5e086;
+      outline: 1px solid #c9b5e03b;
+      outline-offset: -6px;
+      background: #080f3f82;
+      box-shadow: 0 1.5rem 4rem #02062050;
+      text-align: center;
+    }
+
+    .firma {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+      margin: 0;
+      color: var(--lila);
+      font-size: .69rem;
+      font-weight: 650;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .firma::before, .firma::after {
+      content: "";
+      flex: 0 1 1.35rem;
+      height: 1px;
+      background: #c9b5e070;
+    }
+
+    h1 {
+      margin: .65rem 0 .4rem;
+      font: normal clamp(2.25rem, 10.5vw, 3.55rem)/1.06 Georgia, serif;
+      letter-spacing: -.045em;
+    }
+
+    .instruccion {
+      margin: 0 auto 1.5rem;
+      color: var(--texto);
+      font-size: .88rem;
+      line-height: 1.4;
+    }
+
+    .pases {
+      display: grid;
+      gap: .6rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pase {
+      display: grid;
+      grid-template-columns: .65rem minmax(0, 1fr) .65rem;
+      align-items: center;
+      gap: .7rem;
+      min-height: 3.25rem;
+      padding: .65rem 1rem;
+      border: 1px solid var(--lila);
+      border-radius: .45rem;
+      background: var(--crema);
+      color: var(--azul);
+      text-decoration: none;
+      font: normal clamp(1.04rem, 4.65vw, 1.25rem)/1.25 Georgia, serif;
+      transition: background-color .16s ease, box-shadow .16s ease;
+    }
+
+    .pase::before {
+      content: "";
+      width: .34rem;
+      aspect-ratio: 1;
+      justify-self: center;
+      background: var(--iris);
+      transform: rotate(45deg);
+    }
+
+    .pase::after {
+      content: "";
+      width: .6rem;
+      aspect-ratio: 1;
+      border-top: 1px solid;
+      border-right: 1px solid;
+      background: linear-gradient(135deg, transparent 44%, currentColor 46% 54%, transparent 56%);
+    }
+
+    .pase:hover, .pase:active, .pase.copiado { background: #ebe1f5; }
+    .pase.copiado { box-shadow: inset 0 0 0 2px var(--iris); }
+
+    :focus-visible {
+      outline: 2px solid var(--crema);
+      outline-offset: 3px;
+    }
+
+    #estado {
+      min-height: 2.6em;
+      margin: .95rem 0 0;
+      color: var(--texto);
+      font-size: .81rem;
+      line-height: 1.42;
+    }
+
+    #enlace-manual {
+      width: 100%;
+      margin-top: .55rem;
+      padding: .65rem .7rem;
+      border: 1px solid var(--lila);
+      border-radius: .35rem;
+      background: #121951;
+      color: var(--crema);
+      font: 1rem/1.3 system-ui, sans-serif;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pase { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="titulo">
+    <p class="firma">XV de Ximena Navarro</p>
+    <h1 id="titulo">Enlaces de pases</h1>
+    <p class="instruccion">Toca un pase para abrir y copiar su enlace.</p>
+
+    <ul class="pases" aria-label="Pases de uno a seis invitados">
+      <li><a class="pase" href="#estado" data-pase="1">Pase para uno</a></li>
+      <li><a class="pase" href="#estado" data-pase="2">Pase para dos</a></li>
+      <li><a class="pase" href="#estado" data-pase="3">Pase para tres</a></li>
+      <li><a class="pase" href="#estado" data-pase="4">Pase para cuatro</a></li>
+      <li><a class="pase" href="#estado" data-pase="5">Pase para cinco</a></li>
+      <li><a class="pase" href="#estado" data-pase="6">Pase para seis</a></li>
+    </ul>
+
+    <p id="estado" role="status" aria-atomic="true"></p>
+    <input id="enlace-manual" type="text" aria-label="Enlace del pase para copiar manualmente"
+      readonly hidden>
+  </main>
+
+  <script>
+    "use strict";
+
+    // EDITA AQUÍ LOS ENLACES DESPUÉS DE PUBLICAR LA INVITACIÓN.
+    // Si todos los pases usan la misma página, basta con pegar su enlace aquí.
+    const enlaceBase = "https://invitacion-ximena.marcela-castro.workers.dev/";
+
+    // Opcional. Pega un enlace individual en cada pase que lo necesite.
+    // Si el valor está vacío, se usa enlaceBase con ?pase=1, ?pase=2, etc.
+    const enlacesPorPase = {
+      1: "",
+      2: "",
+      3: "",
+      4: "",
+      5: "",
+      6: "",
+    };
+
+    // La invitación de destino debe reconocer los seis valores de ?pase.
+    function obtenerEnlace(pase) {
+      const individual = enlacesPorPase[pase].trim();
+      try {
+        const url = new URL(individual || enlaceBase.trim());
+        if (!["https:", "http:"].includes(url.protocol)) return "";
+        if (!individual) url.searchParams.set("pase", pase);
+        return url.href;
+      } catch {
+        return "";
+      }
+    }
+
+    function copiarConSeleccion(texto) {
+      const campo = document.createElement("textarea");
+      const anterior = document.activeElement;
+      campo.value = texto;
+      campo.readOnly = true;
+      campo.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+      document.body.append(campo);
+      try {
+        campo.select();
+        return document.execCommand("copy");
+      } catch {
+        return false;
+      } finally {
+        campo.remove();
+        anterior?.focus({ preventScroll: true });
+      }
+    }
+
+    async function copiarEnlace(texto) {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(texto);
+          return true;
+        } catch {
+          return copiarConSeleccion(texto);
+        }
+      }
+      return copiarConSeleccion(texto);
+    }
+
+    const estado = document.getElementById("estado");
+    const enlaceManual = document.getElementById("enlace-manual");
+    const pases = document.querySelectorAll(".pase");
+    let intento = 0;
+
+    enlaceManual.addEventListener("focus", () => enlaceManual.select());
+    enlaceManual.addEventListener("click", () => enlaceManual.select());
+
+    for (const boton of pases) {
+      const enlace = obtenerEnlace(boton.dataset.pase);
+      if (enlace) {
+        boton.href = enlace;
+        boton.target = "_blank";
+        boton.rel = "noopener noreferrer";
+      }
+
+      boton.addEventListener("click", async (event) => {
+        const actual = ++intento;
+        for (const otro of pases) otro.classList.remove("copiado");
+        enlaceManual.hidden = true;
+        estado.textContent = "";
+
+        if (!enlace) {
+          event.preventDefault();
+          estado.textContent = "Este pase todavía no tiene un enlace configurado.";
+          return;
+        }
+
+        // La navegación del enlace abre la invitación al mismo tiempo.
+        const copiado = await copiarEnlace(enlace);
+        if (actual !== intento) return;
+
+        if (copiado) {
+          boton.classList.add("copiado");
+          estado.textContent = `Enlace copiado · ${boton.textContent}`;
+        } else {
+          estado.textContent = "Puedes seleccionar y copiar el enlace aquí.";
+          enlaceManual.value = enlace;
+          enlaceManual.hidden = false;
+        }
+      });
+    }
+
+    if (![...pases].some(boton => boton.hasAttribute("target"))) {
+      estado.textContent = "Los enlaces se activarán cuando agregues la URL de la invitación.";
+    }
+  </script>
+</body>
+</html>
