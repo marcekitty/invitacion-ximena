@@ -462,6 +462,13 @@ ul { padding: 0; list-style: none; }
 .pase strong { font-family: var(--script); font-weight: 400; font-size: 1.5em; color: var(--lila); padding: 0 .08em; }
 .pase__detalle { margin: .8rem 0 1.4rem; font-style: italic; color: var(--lila); }
 .confirmacion .boton { margin-top: 1.8rem; }
+.confirmacion__nota {
+  width: fit-content; max-width: 100%;
+  margin: .65rem auto 0; padding: .45rem .85rem;
+  border: 1px solid var(--lila); border-radius: .5rem;
+  background: var(--azul); color: var(--crema);
+  font-family: var(--mayus); font-size: .95rem; font-weight: 600; line-height: 1.45;
+}
 .aviso {
   margin-top: .9rem;
   font-family: var(--mayus); font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
